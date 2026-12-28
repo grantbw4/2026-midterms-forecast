@@ -1,5 +1,8 @@
 # Grant's Election Forecast methodology
 
+**December 28 review.** Historical House calibration uses FiveThirtyEight margin points. The frozen forecast supplied Cook PVI in vote-share points. The [post-election analysis](website/review.html) assesses the effect of this scale difference using the archived probabilities and a separate margin sensitivity check.
+
+
 ## The short version
 
 Grant's Election Forecast estimates the probability that each party controls the U.S. House and Senate after the 2026 election. It does not select a single deterministic outcome. It builds a distribution of plausible national conditions and race results, then simulates the election 10,000 times.

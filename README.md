@@ -8,6 +8,14 @@ Frozen at the forecast published November 3, 2026 at 12:16 a.m. Pacific: **91.62
 
 **Start with the methodology:** [METHODOLOGY.md](METHODOLOGY.md) explains every national metric, the House/Senate differences, the race model, the simulation, and how to interpret the probabilities.
 
+## Election review
+
+[Read the retrospective](https://grantbw4.github.io/2026-midterms-forecast/review.html) or download [race-level scores](website/scores.csv).
+
+Run `python scripts/retrospective.py` to score the frozen JSON files against data/results_2026.csv. The snapshot records Democratic wins and rounded two-party margins from the December 28 [House](https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections) and [Senate](https://en.wikipedia.org/wiki/2026_United_States_Senate_elections) tables, including Louisiana runoffs. Missing margins are excluded from margin metrics. Chamber totals were checked against Ballotpedia. The Senate total includes two caucusing independents.
+
+Run `python scripts/calibrate_house.py` to repeat the 2022 and 2024 holdouts and recover the structural fit in research_results/. This restores the historical workflow from commit 63271a8. The archived 2026 forecast fed Cook vote-share lean directly into a model calibrated on FiveThirtyEight margins. The review measures sensitivity to doubling this input. Historical and current sources also differ in their construction.
+
 ## How the model works
 
 The forecast follows six auditable steps:

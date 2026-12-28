@@ -4,8 +4,8 @@ The public forecast epoch begins on August 12, 2026. Earlier forecast rows used
 different methods and are intentionally excluded from the published timelines
 and from change comparisons.
 
-All partisan leans and predicted margins use Democratic two-party margin:
-positive values favor Democrats and negative values favor Republicans. House
+Historical House leans and predicted margins use Democratic two-party margin:
+positive values favor Democrats and negative values favor Republicans. The frozen 2026 House inputs used Cook vote-share points directly. See the [retrospective](website/review.html) for the impact of that unit mismatch. House
 parameters are calibrated on 2018, 2022, and map-comparable 2024 districts.
 Cluster-level posterior standard-deviation floors are 1.5 points for the
 intercept, 0.25 for the national coefficient, 0.5 for incumbency and regional

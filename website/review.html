@@ -1,0 +1,201 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How did my midterms forecast do?</title><link rel="stylesheet" href="article.css"><main>
+<nav><a href="https://www.grantbradywilliams.com/projects">← Grant Williams · Portfolio</a><a href="./">Election Day archive</a><a href="https://github.com/grantbw4/2026-midterms-forecast">View code ↗</a></nav>
+<h1>How did my midterms forecast do?</h1><div class="meta">Grant Brady Williams · December 28, 2026</div>
+<p class="lead">My model favored Democrats in both chambers. It came up six seats short in the House and four in the Senate. The Senate result landed right at the upper edge of my 90% interval.</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Chamber</th>
+      <th>D control</th>
+      <th>Median</th>
+      <th>90% range</th>
+      <th>Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>House</td>
+      <td>91.6%</td>
+      <td>254</td>
+      <td>212–327</td>
+      <td>260</td>
+    </tr>
+    <tr>
+      <td>Senate</td>
+      <td>76.4%</td>
+      <td>52</td>
+      <td>48–56</td>
+      <td>56</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>I froze the forecast at 12:16 a.m. Pacific on Election Day. The Senate count includes two independents who caucus with Democrats. Two correct chamber calls tell me very little about probability calibration, so I scored all 470 races.</p>
+<figure><img src="house-history.svg" alt="House forecast over time"><figcaption>The green line tracks the median across saved forecasts. The dashed line marks the result. Lines connect saved dates across gaps.</figcaption></figure>
+<h2>How much did the model add?</h2>
+<p>My House forecast beat both simple benchmarks on both measures. Lower scores are better. I scored each Democratic win as one and each loss as zero. The two benchmarks use district lean alone and lean plus the forecast national swing. The middle-probability races give a tougher test than safe seats.</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model / sample</th>
+      <th>Races</th>
+      <th>Brier</th>
+      <th>Log loss</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>House</td>
+      <td>435</td>
+      <td>0.046</td>
+      <td>0.160</td>
+    </tr>
+    <tr>
+      <td>House · 20–80%</td>
+      <td>91</td>
+      <td>0.182</td>
+      <td>0.550</td>
+    </tr>
+    <tr>
+      <td>House · Race average</td>
+      <td>44</td>
+      <td>0.164</td>
+      <td>0.482</td>
+    </tr>
+    <tr>
+      <td>House · No race average</td>
+      <td>391</td>
+      <td>0.033</td>
+      <td>0.124</td>
+    </tr>
+    <tr>
+      <td>Senate</td>
+      <td>35</td>
+      <td>0.078</td>
+      <td>0.264</td>
+    </tr>
+    <tr>
+      <td>Senate · 20–80%</td>
+      <td>6</td>
+      <td>0.273</td>
+      <td>0.755</td>
+    </tr>
+    <tr>
+      <td>Senate · Race average</td>
+      <td>18</td>
+      <td>0.109</td>
+      <td>0.349</td>
+    </tr>
+    <tr>
+      <td>Senate · No race average</td>
+      <td>17</td>
+      <td>0.045</td>
+      <td>0.174</td>
+    </tr>
+    <tr>
+      <td>House · lean</td>
+      <td>435</td>
+      <td>0.098</td>
+      <td>0.333</td>
+    </tr>
+    <tr>
+      <td>House · swing</td>
+      <td>435</td>
+      <td>0.056</td>
+      <td>0.176</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>House · 412 races, mean absolute error 11.8 points, 90% interval coverage 55.8%.<br>Senate · 30 races, mean absolute error 6.1 points, 90% interval coverage 90.0%.</p>
+<h2>Where I missed most</h2>
+<p>These are the five largest absolute two-party margin errors. Positive margins favor Democrats. Compare the race-average column to see where the model relied on fundamentals alone.</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Race</th>
+      <th>Forecast</th>
+      <th>Result</th>
+      <th>Race average</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MO-05</td>
+      <td>0.57</td>
+      <td>42.477</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>IL-04</td>
+      <td>23.81</td>
+      <td>63.761</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>MD-04</td>
+      <td>48.62</td>
+      <td>87.605</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>NY-13</td>
+      <td>38.42</td>
+      <td>77.149</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>IL-07</td>
+      <td>40.16</td>
+      <td>78.779</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>All five lacked a race polling average. Missouri’s 5th stands out. The archived input says R+9, while the results table lists D+12. That discrepancy calls for a district map check before blaming voter movement. In IL-04 and IL-07 the model treated both seats as open. In MD-04 and NY-13 the Democratic candidates each took over 87% of the reported vote. Compressing strong partisan leans made those margins especially hard to capture.</p>
+<h2>Why was the House range so wide?</h2>
+<p>The model draws national and regional shocks shared across districts. A single swing can move dozens of races together. I also found a scale mismatch. Historical FiveThirtyEight lean uses margins, while <a href="https://www.cookpolitical.com/cook-pvi">Cook PVI</a> uses vote shares. A five-point share difference implies a ten-point two-party margin difference. Using the raw number pulls districts toward the middle.</p>
+<p>In 368 unpolled House races with comparable returns, doubling the lean input while holding the fitted coefficient and other inputs fixed changes mean absolute error from 12.44 to 7.75 points. This is a retrospective sensitivity check. The providers also weight elections differently.</p>
+<details><summary>Calibration, scoring rules and sources</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Probability</th>
+      <th>Races</th>
+      <th>Forecast</th>
+      <th>Observed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0–20%</td>
+      <td>143</td>
+      <td>0.078</td>
+      <td>0.028</td>
+    </tr>
+    <tr>
+      <td>20–40%</td>
+      <td>52</td>
+      <td>0.284</td>
+      <td>0.269</td>
+    </tr>
+    <tr>
+      <td>40–60%</td>
+      <td>25</td>
+      <td>0.497</td>
+      <td>0.560</td>
+    </tr>
+    <tr>
+      <td>60–80%</td>
+      <td>20</td>
+      <td>0.684</td>
+      <td>1.000</td>
+    </tr>
+    <tr>
+      <td>80–100%</td>
+      <td>230</td>
+      <td>0.981</td>
+      <td>1.000</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Each row compares average forecast probability with the fraction won. Races share shocks, so these bins describe one election. For log loss I bound probabilities at half a simulation in 10,000. Both House benchmarks use twice Cook PVI and an eight-point normal error scale. Swing adds 7.1 points. The historical House validation conditions on the realized national margin.</p>
+<p>I compiled rounded returns from the <a href="https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections">House</a> and <a href="https://en.wikipedia.org/wiki/2026_United_States_Senate_elections">Senate</a> tables on December 28, including Louisiana runoffs. I cross-checked totals against Ballotpedia’s <a href="https://ballotpedia.org/Election_results,_2026:_U.S._House">House</a> and <a href="https://ballotpedia.org/Election_results,_2026:_U.S._Senate">Senate</a> results. Winner scores cover every seat. Margin metrics use one identifiable Democrat and Republican with reported percentages and exclude independent-led alternatives. <a href="scores.csv">Download race scores</a>.</p></details></main></html>
