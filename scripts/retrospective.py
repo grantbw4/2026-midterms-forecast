@@ -47,7 +47,7 @@ bins = pd.cut(all_races.prob_dem, np.linspace(0,1,6),include_lowest=True,labels=
 cal = all_races.groupby(bins,observed=True).agg(Races=("id","size"),Forecast=("prob_dem","mean"),Observed=("dem","mean")).reset_index()
 cal.columns=["Probability","Races","Forecast","Observed"]
 def table(df):
-    return '<div class="scroll">'+df.round(3).to_html(index=False,border=0)+'</div>'
+    return '<div class="table-wrapper">'+df.round(3).to_html(index=False,border=0,classes="district-table")+'</div>'
 def coverage(frame):
     eligible = frame.dropna(subset=["margin"])
     return f"{len(eligible)} races, mean absolute error {eligible.error.abs().mean():.1f} points, 90% interval coverage {eligible.margin.between(eligible.lo,eligible.hi).mean():.1%}"
@@ -60,20 +60,37 @@ def points(col):
     return list(zip(x, 220-(history[col]-160)*.95))
 def line(pairs):
     return " ".join(f"{a:.1f},{b:.1f}" for a,b in pairs)
-chart = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" role="img" aria-label="House seat median and 90 percent range over time, compared with 260 seats"><rect width="700" height="260" fill="#f0f6f5"/>
-<polygon points="{line(points('ci_90_low')+points('ci_90_high')[::-1])}" fill="#b8dfda"/>
-<polyline points="{line(points('median_dem_seats'))}" stroke="#00665e" stroke-width="4" fill="none"/>
-<path d="M30 125H650" stroke="#ad5227" stroke-width="2" stroke-dasharray="7 4"/>
-<g font-family="sans-serif" font-size="17" fill="#173847"><text x="30" y="24">Democratic House seats · 90% forecast interval</text><text x="30" y="245">Aug 12</text><text x="588" y="245">Nov 3</text><text x="657" y="130">260</text></g></svg>"""
+chart = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" role="img" aria-label="House seat median and 90 percent range over time, compared with 260 seats"><rect width="700" height="260" fill="#151a24"/>
+<polygon points="{line(points('ci_90_low')+points('ci_90_high')[::-1])}" fill="#223b65"/>
+<polyline points="{line(points('median_dem_seats'))}" stroke="#60a5fa" stroke-width="4" fill="none"/>
+<path d="M30 125H650" stroke="#fbbf24" stroke-width="2" stroke-dasharray="7 4"/>
+<g font-family="sans-serif" font-size="17" fill="#e4ebf5"><text x="30" y="24">Democratic House seats · 90% forecast interval</text><text x="30" y="245">Aug 12</text><text x="588" y="245">Nov 3</text><text x="657" y="130">260</text></g></svg>"""
 (site/"house-history.svg").write_text(chart)
 html = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How did my midterms forecast do?</title><link rel="stylesheet" href="article.css"><main>
-<nav><a href="https://www.grantbradywilliams.com/projects">← Grant Williams · Portfolio</a><a href="./">Election Day archive</a><a href="https://github.com/grantbw4/2026-midterms-forecast">View code ↗</a></nav>
-<h1>How did my midterms forecast do?</h1><div class="meta">Grant Brady Williams · December 28, 2026</div>
+<title>How did my midterms forecast do?</title>
+<link rel="stylesheet" href="css/style.css?v=archive-1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  .review {{max-width: 900px; padding-block: 40px;}}
+  .review p, .review figure, .review .table-wrapper {{margin-bottom: 20px;}}
+  .review h2 {{margin-top: 32px;}}
+  .review img {{display: block; width: 100%; height: auto; border-radius: var(--radius-lg);}}
+  .review figcaption {{color: var(--color-text-muted); margin-top: 8px;}}
+  .review summary {{cursor: pointer; margin-bottom: 16px;}}
+  .review th {{cursor: default; white-space: nowrap;}}
+</style>
+<header class="header"><div class="container header-content">
+<a class="logo" href="./">Grant's Election Forecast</a>
+<a href="./">Election Day archive</a>
+</div></header>
+<main class="container section review">
+<p class="eyebrow">Post-election retrospective</p>
+<h1>How did my midterms forecast do?</h1>
+<p class="section-desc">Grant Brady Williams · December 28, 2026</p>
 <p class="lead">My model favored Democrats in both chambers. It came up six seats short in the House and four in the Senate. The Senate result landed right at the upper edge of my 90% interval.</p>
 {table(pd.DataFrame([["House","91.6%",254,"212–327",260],["Senate","76.4%",52,"48–56",56]],columns=["Chamber","D control","Median","90% range","Result"]))}
 <p>I froze the forecast at 12:16 a.m. Pacific on Election Day. The Senate count includes two independents who caucus with Democrats. Two correct chamber calls tell me very little about probability calibration, so I scored all 470 races.</p>
-<figure><img src="house-history.svg" alt="House forecast over time"><figcaption>The green line tracks the median across saved forecasts. The dashed line marks the result. Lines connect saved dates across gaps.</figcaption></figure>
+<figure><img src="house-history.svg" alt="House forecast over time"><figcaption>The blue line tracks the median across saved forecasts. The dashed line marks the result. Lines connect saved dates across gaps.</figcaption></figure>
 <h2>How much did the model add?</h2>
 <p>My House forecast beat both simple benchmarks on both measures. Lower scores are better. I scored each Democratic win as one and each loss as zero. The two benchmarks use district lean alone and lean plus the forecast national swing. The middle-probability races give a tougher test than safe seats.</p>
 {table(metrics)}

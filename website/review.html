@@ -1,9 +1,26 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How did my midterms forecast do?</title><link rel="stylesheet" href="article.css"><main>
-<nav><a href="https://www.grantbradywilliams.com/projects">← Grant Williams · Portfolio</a><a href="./">Election Day archive</a><a href="https://github.com/grantbw4/2026-midterms-forecast">View code ↗</a></nav>
-<h1>How did my midterms forecast do?</h1><div class="meta">Grant Brady Williams · December 28, 2026</div>
+<title>How did my midterms forecast do?</title>
+<link rel="stylesheet" href="css/style.css?v=archive-1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  .review {max-width: 900px; padding-block: 40px;}
+  .review p, .review figure, .review .table-wrapper {margin-bottom: 20px;}
+  .review h2 {margin-top: 32px;}
+  .review img {display: block; width: 100%; height: auto; border-radius: var(--radius-lg);}
+  .review figcaption {color: var(--color-text-muted); margin-top: 8px;}
+  .review summary {cursor: pointer; margin-bottom: 16px;}
+  .review th {cursor: default; white-space: nowrap;}
+</style>
+<header class="header"><div class="container header-content">
+<a class="logo" href="./">Grant's Election Forecast</a>
+<a href="./">Election Day archive</a>
+</div></header>
+<main class="container section review">
+<p class="eyebrow">Post-election retrospective</p>
+<h1>How did my midterms forecast do?</h1>
+<p class="section-desc">Grant Brady Williams · December 28, 2026</p>
 <p class="lead">My model favored Democrats in both chambers. It came up six seats short in the House and four in the Senate. The Senate result landed right at the upper edge of my 90% interval.</p>
-<div class="scroll"><table class="dataframe">
+<div class="table-wrapper"><table class="dataframe district-table">
   <thead>
     <tr style="text-align: right;">
       <th>Chamber</th>
@@ -31,10 +48,10 @@
   </tbody>
 </table></div>
 <p>I froze the forecast at 12:16 a.m. Pacific on Election Day. The Senate count includes two independents who caucus with Democrats. Two correct chamber calls tell me very little about probability calibration, so I scored all 470 races.</p>
-<figure><img src="house-history.svg" alt="House forecast over time"><figcaption>The green line tracks the median across saved forecasts. The dashed line marks the result. Lines connect saved dates across gaps.</figcaption></figure>
+<figure><img src="house-history.svg" alt="House forecast over time"><figcaption>The blue line tracks the median across saved forecasts. The dashed line marks the result. Lines connect saved dates across gaps.</figcaption></figure>
 <h2>How much did the model add?</h2>
 <p>My House forecast beat both simple benchmarks on both measures. Lower scores are better. I scored each Democratic win as one and each loss as zero. The two benchmarks use district lean alone and lean plus the forecast national swing. The middle-probability races give a tougher test than safe seats.</p>
-<div class="scroll"><table class="dataframe">
+<div class="table-wrapper"><table class="dataframe district-table">
   <thead>
     <tr style="text-align: right;">
       <th>Model / sample</th>
@@ -109,7 +126,7 @@
 <p>House · 412 races, mean absolute error 11.8 points, 90% interval coverage 55.8%.<br>Senate · 30 races, mean absolute error 6.1 points, 90% interval coverage 90.0%.</p>
 <h2>Where I missed most</h2>
 <p>These are the five largest absolute two-party margin errors. Positive margins favor Democrats. Compare the race-average column to see where the model relied on fundamentals alone.</p>
-<div class="scroll"><table class="dataframe">
+<div class="table-wrapper"><table class="dataframe district-table">
   <thead>
     <tr style="text-align: right;">
       <th>Race</th>
@@ -155,7 +172,7 @@
 <h2>Why was the House range so wide?</h2>
 <p>The model draws national and regional shocks shared across districts. A single swing can move dozens of races together. I also found a scale mismatch. Historical FiveThirtyEight lean uses margins, while <a href="https://www.cookpolitical.com/cook-pvi">Cook PVI</a> uses vote shares. A five-point share difference implies a ten-point two-party margin difference. Using the raw number pulls districts toward the middle.</p>
 <p>In 368 unpolled House races with comparable returns, doubling the lean input while holding the fitted coefficient and other inputs fixed changes mean absolute error from 12.44 to 7.75 points. This is a retrospective sensitivity check. The providers also weight elections differently.</p>
-<details><summary>Calibration, scoring rules and sources</summary><div class="scroll"><table class="dataframe">
+<details><summary>Calibration, scoring rules and sources</summary><div class="table-wrapper"><table class="dataframe district-table">
   <thead>
     <tr style="text-align: right;">
       <th>Probability</th>
